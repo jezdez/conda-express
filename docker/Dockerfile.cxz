@@ -2,7 +2,7 @@
 # Stage 1: bootstrap in a minimal container with shell support.
 # Set HOME to match the nonroot user in the final stage so the install path
 # lands at the same stamped default used by the final image.
-FROM debian:bookworm-slim@sha256:99c0b25c46d0214d5a2091092e7908907dcaecd6a962cde0ac700acee222b6f3 AS bootstrap
+FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e AS bootstrap
 ARG TARGETARCH
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates \
