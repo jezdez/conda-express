@@ -4,7 +4,7 @@
 
 ### Runtime
 
-- Update Python in new managed prefixes from 3.14 to 3.15.3.
+- Update Python in new managed prefixes from 3.14 to 3.15.3. `cx self update` keeps existing prefixes on Python 3.14; the quickstart's Updating section shows how to move them to Python 3.15.
 - Include conda-self 0.4.0, conda-workspaces 0.13.1, conda-spawn 0.3.0, and conda-rattler-solver 26.11.0 in new managed prefixes.
 - Replace httpx and httpcore with httpx2 and httpcore2 in new managed prefixes, which removes h2, hpack, hyperframe, brotli-python, pysocks, and sniffio.
 - Bootstrap new managed prefixes with conda 26.11.0 and refresh the runtime lock for all six supported platforms. Existing prefixes retain their installed packages.

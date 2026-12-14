@@ -228,6 +228,37 @@ bootstrap into `~/.conda/express`.
 
 Update the `cx` binary through the same method that installed it, such as
 `brew upgrade cx` or `python -m pip install --upgrade conda-express`.
+Updating the binary does not change the managed base prefix. To update conda
+and the included plugins in that prefix, run:
+
+```bash
+cx self update
+```
+
+`cx self update` keeps the prefix on its installed Python minor version, so
+prefixes bootstrapped by earlier cx releases stay on Python 3.14 while new
+prefixes start with Python 3.15. To move an existing prefix to Python 3.15, run
+`cx self update` once more with Python pinned for that one command:
+
+**macOS / Linux:**
+
+```bash
+CONDA_PINNED_PACKAGES="python 3.15.*" cx self update
+```
+
+**Windows (PowerShell):**
+
+```powershell
+$env:CONDA_PINNED_PACKAGES = "python 3.15.*"
+cx self update
+Remove-Item Env:CONDA_PINNED_PACKAGES
+```
+
+This reinstalls Python and every package built for Python 3.14. The pin is not
+saved in the prefix, and later `cx self update` runs keep Python 3.15. On
+Windows, conda may warn that it could not remove a `.conda_trash` file that the
+running Python still had open. You can delete that file once no conda command
+is running.
 
 To reset the existing managed base prefix, use the `conda-self` snapshot that
 was written when that prefix was first bootstrapped:
