@@ -167,7 +167,7 @@ jobs:
             codesign --verify --strict --verbose=2 "$BINARY_PATH"
           fi
           "$BINARY_PATH" info --json > /dev/null
-          "$BINARY_PATH" --version | grep -Fx "conda 26.9.4"
+          "$BINARY_PATH" --version | grep -Fx "conda 26.11.0"
           "$BINARY_PATH" list --json > /dev/null
           if [ "$RUNNER_OS_NAME/$RUNNER_ARCH_NAME" = "Windows/ARM64" ]; then
             "$CX_PREFIX/python.exe" -I - <<'PYTHON'

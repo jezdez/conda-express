@@ -48,7 +48,7 @@ runtime-version = { from = "project-metadata" }
 delegate-executable = "conda"
 artifact-layout = "online"
 source-environment = "runtime"
-exclude-packages = ["conda-libmamba-solver"]
+exclude-packages = ["conda-libmamba-solver", "conda-pycosat-solver"]
 condarc-file = "runtime.condarc"
 freeze-base = true
 docs-url = "https://jezdez.github.io/conda-express/"
@@ -93,7 +93,7 @@ docs-clean = { cmd = "rm -rf _build", cwd = "docs" }
 
 [tool.pixi.feature.runtime.dependencies]
 python = ">=3.12"
-conda = "==26.9.4"
+conda = "==26.11.0"
 conda-rattler-solver = ">=0.2.0"
 conda-spawn = ">=0.2.0"
 conda-completion = ">=0.3.2"

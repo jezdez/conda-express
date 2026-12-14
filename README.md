@@ -69,7 +69,7 @@ without adding tools to the managed base prefix:
 cx exec ruff --version
 ```
 
-The `conda-libmamba-solver` and its exclusive native dependencies (libsolv, libarchive, libcurl, spdlog, etc.) are excluded by default because cx configures `conda-rattler-solver`.
+The `conda-libmamba-solver` and its exclusive native dependencies (libsolv, libarchive, libcurl, spdlog, etc.) are excluded by default because cx configures `conda-rattler-solver`. The `conda-pycosat-solver` plugin, which conda 26.10 and later depend on, is excluded for the same reason.
 
 ## Versioning
 
@@ -251,7 +251,7 @@ runtime-version = { from = "project-metadata" }
 delegate-executable = "conda"
 artifact-layout = "online"
 source-environment = "runtime"
-exclude-packages = ["conda-libmamba-solver"]
+exclude-packages = ["conda-libmamba-solver", "conda-pycosat-solver"]
 condarc-file = "runtime.condarc"
 freeze-base = true
 docs-url = "https://jezdez.github.io/conda-express/"

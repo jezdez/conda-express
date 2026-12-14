@@ -15,7 +15,7 @@ runtime-version = { from = "project-metadata" }
 delegate-executable = "conda"
 artifact-layout = "online"
 source-environment = "runtime"
-exclude-packages = ["conda-libmamba-solver"]
+exclude-packages = ["conda-libmamba-solver", "conda-pycosat-solver"]
 condarc-file = "runtime.condarc"
 freeze-base = true
 docs-url = "https://jezdez.github.io/conda-express/"
@@ -74,8 +74,8 @@ The `runtime` source environment installs:
 
 Conda also requires `conda-lockfiles >=0.2.2` for lockfile support.
 
-`conda-libmamba-solver` is excluded from the derived runtime lock because
-conda-express uses `conda-rattler-solver`.
+`conda-libmamba-solver` and `conda-pycosat-solver` are excluded from the
+derived runtime lock because conda-express uses `conda-rattler-solver`.
 
 ## Versioning Policy
 
