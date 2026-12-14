@@ -1,5 +1,20 @@
 # Changelog
 
+## 26.11.0 (2026-12-14)
+
+### Runtime
+
+- Update Python in new managed prefixes from 3.14 to 3.15.3. `cx self update` keeps existing prefixes on Python 3.14; the quickstart's Updating section shows how to move them to Python 3.15.
+- Include conda-self 0.4.0, conda-workspaces 0.13.1, conda-spawn 0.3.0, and conda-rattler-solver 26.11.0 in new managed prefixes.
+- Replace httpx and httpcore with httpx2 and httpcore2 in new managed prefixes, which removes h2, hpack, hyperframe, brotli-python, pysocks, and sniffio.
+- Bootstrap new managed prefixes with conda 26.11.0 and refresh the runtime lock for all six supported platforms. Existing prefixes retain their installed packages.
+- Include refreshed certifi and ca-certificates bundles, version 2026.11.20.
+- Exclude `conda-pycosat-solver`, which conda 26.10 and later depend on, from new managed prefixes. cx configures `conda-rattler-solver`, so it does not ship the classic solver plugin, matching the existing `conda-libmamba-solver` exclusion.
+
+### Distribution
+
+- Refresh the Debian bootstrap image, documentation, and GitHub Actions dependencies.
+
 ## 26.9.4 (2026-10-22)
 
 ### Runtime
