@@ -1,28 +1,28 @@
 class Cx < Formula
   desc "Lightweight single-binary conda bootstrapper powered by rattler"
   homepage "https://github.com/jezdez/conda-express"
-  version "26.11.0"
+  version "26.11.1"
   license "BSD-3-Clause"
 
   on_macos do
     on_arm do
       url "https://github.com/jezdez/conda-express/releases/download/#{version}/cx-aarch64-apple-darwin"
-      sha256 "f38aac68be2dbe3b2e1eb17a1c6708e0d41c605a9bf8cc31e9be138c8f082442"
+      sha256 "d9e827e535a6b93fc08d5a45b2386fce8631ed6e36ad97a2ece88f5280d54734"
     end
     on_intel do
       url "https://github.com/jezdez/conda-express/releases/download/#{version}/cx-x86_64-apple-darwin"
-      sha256 "93a70f31a0d71c93546170c1e693ce4bc64ba4bf26e57842f5dd36294abb6183"
+      sha256 "b69c6b7dacb1efe0678174d672abd01ab1f01642f88230325098f4d3f44429ec"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/jezdez/conda-express/releases/download/#{version}/cx-aarch64-unknown-linux-gnu"
-      sha256 "21969e2efcdddb9740646dbcd42b5d5c01956c00dd56032683c7de2b2ef3d79b"
+      sha256 "52ea905e33a7f4741635a24917918e34080d6a9e65ad6cc89c137f4df00adb8f"
     end
     on_intel do
       url "https://github.com/jezdez/conda-express/releases/download/#{version}/cx-x86_64-unknown-linux-gnu"
-      sha256 "32da673b2c652ba9725e4f05d67a1fdf1d7ca2b57ad858e7d79ba8a4cee6e6d0"
+      sha256 "1b120b531edcb3eec47f7c7debd67cca96689177595ff49f8df586be2f5e70e8"
     end
   end
 
