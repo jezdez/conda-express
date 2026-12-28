@@ -61,6 +61,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Check that the action bundle is current
+        shell: bash
+        working-directory: .github/actions/setup-cx
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+          # ncc writes trailing spaces that the committed bundle can lack.
+          git diff --exit-code --ignore-space-at-eol -- dist
       - name: Set up cx without attestation
         id: setup-cx-default
         uses: ./.github/actions/setup-cx
