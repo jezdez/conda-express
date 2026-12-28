@@ -5,8 +5,8 @@
   "description": "GitHub Action for installing a verified conda-express cx release.",
   "type": "module",
   "scripts": {
-    "build": "ncc build src/index.js -o dist --license licenses.txt",
-    "check": "node --check src/index.js && node --check dist/index.js"
+    "build": "ncc build src/index.js -o ../.github/actions/setup-cx/dist --license licenses.txt",
+    "check": "node --check src/index.js && node --check ../.github/actions/setup-cx/dist/index.js"
   },
   "dependencies": {
     "@actions/core": "^3.0.1",
