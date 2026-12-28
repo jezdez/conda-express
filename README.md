@@ -192,7 +192,9 @@ Use as a container in CI (GitHub Actions):
 ```yaml
 jobs:
   test:
-    container: ghcr.io/jezdez/conda-express:latest
+    container:
+      image: ghcr.io/jezdez/conda-express:latest
+      options: --user root
     steps:
       - run: cx create -n test python numpy
 ```
