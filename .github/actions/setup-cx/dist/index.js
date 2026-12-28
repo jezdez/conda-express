@@ -35995,9 +35995,33 @@ async function verifyAttestation(assetPath, version, githubToken) {
 
 /**
  * Trigger automatic bootstrap through a regular conda command.
+ *
+ * cx refuses a non-empty prefix that it does not manage, so a package cache
+ * restored before this action runs is set aside until the prefix exists.
  */
 async function bootstrap(cxPath) {
-  await run(cxPath, ["info", "--json"]);
+  const prefix = node_path__WEBPACK_IMPORTED_MODULE_6__.resolve(
+    (process.env.CX_PREFIX || "~/.conda/express").replace(/^~(?=$|[/\\])/, node_os__WEBPACK_IMPORTED_MODULE_5__.homedir),
+  );
+  // An unreadable prefix is left for cx to report.
+  const entries = await (0,node_fs_promises__WEBPACK_IMPORTED_MODULE_4__.readdir)(prefix).catch(() => []);
+  if (entries.length !== 1 || entries[0] !== "pkgs") {
+    await run(cxPath, ["info", "--json"]);
+    return;
+  }
+
+  const pkgs = node_path__WEBPACK_IMPORTED_MODULE_6__.join(prefix, "pkgs");
+  // A sibling directory keeps both moves on one filesystem.
+  const aside = await (0,node_fs_promises__WEBPACK_IMPORTED_MODULE_4__.mkdtemp)(`${prefix}-pkgs-`);
+  const asidePkgs = node_path__WEBPACK_IMPORTED_MODULE_6__.join(aside, "pkgs");
+  await (0,node_fs_promises__WEBPACK_IMPORTED_MODULE_4__.rename)(pkgs, asidePkgs);
+  try {
+    await run(cxPath, ["info", "--json"]);
+  } finally {
+    await (0,node_fs_promises__WEBPACK_IMPORTED_MODULE_4__.mkdir)(prefix, { recursive: true });
+    await (0,node_fs_promises__WEBPACK_IMPORTED_MODULE_4__.rename)(asidePkgs, pkgs);
+    await (0,node_fs_promises__WEBPACK_IMPORTED_MODULE_4__.rmdir)(aside);
+  }
 }
 
 /**
