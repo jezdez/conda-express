@@ -71,7 +71,7 @@ jobs:
           git diff --exit-code --ignore-space-at-eol -- dist
       - name: Set up cx without attestation
         id: setup-cx-default
-        uses: ./.github/actions/setup-cx
+        uses: $/.github/actions/setup-cx
         env:
           HOME: ${{ runner.temp }}/setup-cx-default-home
           CX_PREFIX: ${{ runner.temp }}/setup-cx-default-home/.conda/express
@@ -105,7 +105,7 @@ jobs:
           mkdir -p "$CX_PREFIX/pkgs"
           echo restored > "$CX_PREFIX/pkgs/marker"
       - name: Set up cx with a restored package cache
-        uses: ./.github/actions/setup-cx
+        uses: $/.github/actions/setup-cx
         env:
           HOME: ${{ runner.temp }}/setup-cx-cache-home
           CX_PREFIX: ${{ runner.temp }}/setup-cx-cache-home/.conda/express
@@ -123,7 +123,7 @@ jobs:
 
       - name: Set up cx with attestation
         id: setup-cx-attested
-        uses: ./.github/actions/setup-cx
+        uses: $/.github/actions/setup-cx
         env:
           HOME: ${{ runner.temp }}/setup-cx-no-bootstrap-home
           CX_PREFIX: ${{ runner.temp }}/setup-cx-no-bootstrap-home/.conda/express
@@ -169,7 +169,7 @@ jobs:
           persist-credentials: false
       - name: Set up cx action
         id: setup-cx
-        uses: ./.github/actions/setup-cx
+        uses: $/.github/actions/setup-cx
         with:
           add-to-path: false
           bootstrap: false
