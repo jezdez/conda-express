@@ -1,5 +1,12 @@
 # Changelog
 
+## 26.11.1 (2026-12-28)
+
+### Runtime
+
+- Bootstrap new managed prefixes with conda 26.11.1 and refresh the runtime lock for all six supported platforms. Existing prefixes retain their installed packages.
+- Include conda-pypi 26.12.0, conda-rattler-solver 26.12.0, conda-index 26.12.0, and conda-workspaces 0.14.1 in new managed prefixes.
+
 ## 26.11.0 (2026-12-14)
 
 ### Runtime
