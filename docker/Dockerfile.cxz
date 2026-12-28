@@ -1,18 +1,21 @@
 # Pre-bootstrapped cxz image: conda is already installed, no network needed.
-# Stage 1: bootstrap in a minimal container with shell support.
-# Set HOME to match the nonroot user in the final stage so the install path
-# lands at the same stamped default used by the final image.
-FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c AS bootstrap
-ARG TARGETARCH
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates \
-    && rm -rf /var/lib/apt/lists/*
-COPY cxz-linux-${TARGETARCH} /usr/local/bin/cxz
-RUN HOME=/home/nonroot CX_OFFLINE=1 /usr/local/bin/cxz info --json >/dev/null
+# conda needs glibc and a shell. Some package scripts need bash, and GitHub's
+# JavaScript actions need libstdc++ when this is a job container.
+# Stay on AlmaLinux 9: 10 needs an x86-64-v3 processor.
+FROM almalinux:9@sha256:02df05719ef287ebd0df0a1eedb9172a00bd70703aed7b25660e426b8e0d6047 AS rootfs
+RUN dnf install -y --installroot /rootfs --releasever 9 --nodocs --setopt install_weak_deps=False \
+        almalinux-release bash ca-certificates coreutils-single glibc-minimal-langpack libstdc++ \
+    && dnf clean all --installroot /rootfs \
+    && rm -rf /rootfs/var/cache/* /rootfs/var/log/* \
+    && groupadd --root /rootfs --gid 65532 nonroot \
+    && useradd --root /rootfs --uid 65532 --gid nonroot --create-home nonroot
 
-# Stage 2: copy the bootstrapped prefix into distroless
-FROM gcr.io/distroless/cc-debian12:nonroot@sha256:9dac0a79194e45a7da0158a9c6da57b217585af0786db3845d1f0ec1a0dd182f
-COPY --from=bootstrap --chown=nonroot:nonroot /home/nonroot/.conda/express /home/nonroot/.conda/express
-COPY --from=bootstrap /usr/local/bin/cxz /usr/local/bin/cxz
-ENV HOME=/home/nonroot
+FROM scratch
+ARG TARGETARCH
+COPY --from=rootfs /rootfs /
+COPY cxz-linux-${TARGETARCH} /usr/local/bin/cxz
+ENV HOME=/home/nonroot SSL_CERT_FILE=/etc/pki/tls/certs/ca-bundle.crt
+USER 65532
+WORKDIR /home/nonroot
+RUN CX_OFFLINE=1 cxz info --json >/dev/null && rm -rf ~/.cache
 ENTRYPOINT ["/usr/local/bin/cxz"]
