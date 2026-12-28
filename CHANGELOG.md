@@ -1,5 +1,13 @@
 # Changelog
 
+## 26.11.1.post2 (2026-12-28)
+
+### Distribution
+
+- Fix `setup-cx` failing when the package cache is restored before it runs ([#159](https://github.com/jezdez/conda-express/issues/159)).
+- Rebuild `setup-cx` with undici 6.29.1 and semver 7.8.6, which fix known vulnerabilities. Releases up to 26.11.1.post1 contain older versions.
+- Keep the same bundled packages and default configuration as in 26.11.1.
+
 ## 26.11.1.post1 (2026-12-28)
 
 ### Distribution
