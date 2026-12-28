@@ -182,7 +182,7 @@ jobs:
           fi
           cmp runtime.condarc "$CX_PREFIX/.condarc"
           test -f "$CX_PREFIX/conda-meta/frozen"
-          "$BINARY_PATH" completion --help | grep -q "Generate and install shell tab completions"
+          "$BINARY_PATH" completion --help | grep "Generate and install shell tab completions"
           completion_cache="${RUNNER_TEMP}/${VARIANT}-completion-cache"
           "$BINARY_PATH" completion \
             --cache-dir "$completion_cache" \
@@ -192,7 +192,7 @@ jobs:
             --cache-dir "$completion_cache" \
             init bash \
             --command-name cx | grep -F "_conda_completion_command='cx'"
-          "$BINARY_PATH" exec --help | grep -q "Run a command from a conda package without installing it"
+          "$BINARY_PATH" exec --help | grep "Run a command from a conda package without installing it"
 
       - name: Attest ${{ matrix.variant }} release binary
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2

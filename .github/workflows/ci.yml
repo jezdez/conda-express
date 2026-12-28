@@ -309,7 +309,7 @@ jobs:
           fi
           cmp runtime.condarc "$CX_PREFIX/.condarc"
           test -f "$CX_PREFIX/conda-meta/frozen"
-          "$BINARY_PATH" completion --help | grep -q "Generate and install shell tab completions"
+          "$BINARY_PATH" completion --help | grep "Generate and install shell tab completions"
           completion_cache="${RUNNER_TEMP}/${VARIANT}-completion-cache"
           "$BINARY_PATH" completion \
             --cache-dir "$completion_cache" \
@@ -319,7 +319,7 @@ jobs:
             --cache-dir "$completion_cache" \
             init bash \
             --command-name cx | grep -F "_conda_completion_command='cx'"
-          "$BINARY_PATH" exec --help | grep -q "Run a command from a conda package without installing it"
+          "$BINARY_PATH" exec --help | grep "Run a command from a conda package without installing it"
 
       - name: Upload canary binary
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
