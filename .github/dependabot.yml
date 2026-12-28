@@ -12,7 +12,8 @@ updates:
           - "*"
 
   - package-ecosystem: npm
-    directory: /.github/actions/setup-cx
+    # GitHub rejects Dependabot's npm PRs for files under .github/.
+    directory: /setup-cx
     schedule:
       interval: weekly
     cooldown:
