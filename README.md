@@ -171,14 +171,14 @@ docker run --rm -v cx-data:/home/nonroot/.conda/express ghcr.io/jezdez/conda-exp
 ```
 
 The image runs as non-root (uid 65532), can run with a read-only root
-filesystem when the managed prefix is mounted as a writable volume, and
+filesystem when the whole home directory is a writable volume, and
 includes provenance attestations and SBOMs. Docker Desktop on macOS and
 Windows automatically selects the right architecture (linux/amd64 or
 linux/arm64).
 
 ```bash
 docker run --rm --read-only --tmpfs /tmp \
-  -v cx-data:/home/nonroot/.conda/express \
+  -v cx-home:/home/nonroot \
   ghcr.io/jezdez/conda-express info
 ```
 
