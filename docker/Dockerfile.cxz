@@ -1,14 +1,11 @@
 # Pre-bootstrapped cxz image: conda is already installed, no network needed.
-# Debian because conda needs a shell to install Python packages and run commands.
-FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
+# Wolfi because conda needs glibc and a shell. Some package scripts need bash, and
+# GitHub's JavaScript actions need libstdc++ when this is a job container.
+FROM cgr.dev/chainguard/wolfi-base:latest@sha256:0832f44406b8c9adac5783a829e2cae1daa7a7f32f56e61135f13151995385fc
 ARG TARGETARCH
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates \
-    && rm -rf /var/lib/apt/lists/* \
-    && groupadd --gid 65532 nonroot \
-    && useradd --uid 65532 --gid nonroot --create-home nonroot
+RUN apk add --no-cache bash libstdc++
 COPY cxz-linux-${TARGETARCH} /usr/local/bin/cxz
-ENV HOME=/home/nonroot SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+ENV HOME=/home/nonroot
 USER 65532
 WORKDIR /home/nonroot
 RUN CX_OFFLINE=1 cxz info --json >/dev/null && rm -rf ~/.cache
