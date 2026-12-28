@@ -1,5 +1,11 @@
 # Changelog
 
+## 26.11.1.post1 (2026-12-28)
+
+### Distribution
+
+- Fix a race in the CI and release smoke tests that could fail a good build. The bundled packages and default configuration are the same as in 26.11.1.
+
 ## 26.11.1 (2026-12-28)
 
 ### Runtime
