@@ -10,8 +10,18 @@ import {
 import { exec as execCommand } from "@actions/exec";
 import { downloadTool } from "@actions/tool-cache";
 import { createHash } from "node:crypto";
-import { chmod, copyFile, mkdir, readFile, rm } from "node:fs/promises";
-import { tmpdir, arch, platform } from "node:os";
+import {
+  chmod,
+  copyFile,
+  mkdir,
+  mkdtemp,
+  readFile,
+  readdir,
+  rename,
+  rm,
+  rmdir,
+} from "node:fs/promises";
+import { tmpdir, homedir, arch, platform } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -258,9 +268,33 @@ async function verifyAttestation(assetPath, version, githubToken) {
 
 /**
  * Trigger automatic bootstrap through a regular conda command.
+ *
+ * cx refuses a non-empty prefix that it does not manage, so a package cache
+ * restored before this action runs is set aside until the prefix exists.
  */
 async function bootstrap(cxPath) {
-  await run(cxPath, ["info", "--json"]);
+  const prefix = path.resolve(
+    (process.env.CX_PREFIX || "~/.conda/express").replace(/^~(?=$|[/\\])/, homedir),
+  );
+  // An unreadable prefix is left for cx to report.
+  const entries = await readdir(prefix).catch(() => []);
+  if (entries.length !== 1 || entries[0] !== "pkgs") {
+    await run(cxPath, ["info", "--json"]);
+    return;
+  }
+
+  const pkgs = path.join(prefix, "pkgs");
+  // A sibling directory keeps both moves on one filesystem.
+  const aside = await mkdtemp(`${prefix}-pkgs-`);
+  const asidePkgs = path.join(aside, "pkgs");
+  await rename(pkgs, asidePkgs);
+  try {
+    await run(cxPath, ["info", "--json"]);
+  } finally {
+    await mkdir(prefix, { recursive: true });
+    await rename(asidePkgs, pkgs);
+    await rmdir(aside);
+  }
 }
 
 /**

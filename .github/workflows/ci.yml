@@ -89,6 +89,30 @@ jobs:
             "$RUNNER_TEMP/setup-cx-info.json"
           cx info --json > /dev/null
 
+      - name: Restore a package cache before setup
+        shell: bash
+        env:
+          CX_PREFIX: ${{ runner.temp }}/setup-cx-cache-home/.conda/express
+        run: |
+          mkdir -p "$CX_PREFIX/pkgs"
+          echo restored > "$CX_PREFIX/pkgs/marker"
+      - name: Set up cx with a restored package cache
+        uses: ./.github/actions/setup-cx
+        env:
+          HOME: ${{ runner.temp }}/setup-cx-cache-home
+          CX_PREFIX: ${{ runner.temp }}/setup-cx-cache-home/.conda/express
+        with:
+          version: 26.5.2.post5
+          add-to-path: false
+      - name: Check restored package cache
+        shell: bash
+        env:
+          CX_PREFIX: ${{ runner.temp }}/setup-cx-cache-home/.conda/express
+        run: |
+          set -euo pipefail
+          test -d "$CX_PREFIX/conda-meta"
+          grep -Fx restored "$CX_PREFIX/pkgs/marker"
+
       - name: Set up cx with attestation
         id: setup-cx-attested
         uses: ./.github/actions/setup-cx
